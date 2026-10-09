@@ -18,7 +18,7 @@ def main():
     km_range = km_max - km_min
     x = [(k - km_min) / km_range for k in km]
 
-    for j in range(5000):
+    for j in range(2000):
         ep = [estimatePrice(tmpθ0, tmpθ1, x[i]) - y[i] for i in range(len(x))]
         epm = [(estimatePrice(tmpθ0, tmpθ1, x[i]) - y[i]) * x[i] for i in range(len(x))]
         tmpθ0 -= 0.1 * sum(ep) / len(x)
@@ -27,6 +27,17 @@ def main():
     θ1 = tmpθ1 / km_range
     θ0 = tmpθ0 - θ1 * km_min
     predict(θ0, θ1)
+
+    line = [estimatePrice(θ0, θ1, i) for i in km]
+    plt.plot(km, line)
+    plt.scatter(km, y)
+    plt.show()
+    pred = [(y[i] - estimatePrice(θ0, θ1, km[i])) ** 2
+        for i in range(len(km))]
+    pred = sum(pred)
+    actual = [(i - sum(y) / len(y)) ** 2 for i in y]
+    actual = sum(actual)
+    print("R squared value :", 1 - pred/actual)
 
 
 if __name__ == '__main__':
