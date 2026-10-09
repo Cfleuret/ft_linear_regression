@@ -20,7 +20,8 @@ def main():
 
     for j in range(2000):
         ep = [estimatePrice(tmpθ0, tmpθ1, x[i]) - y[i] for i in range(len(x))]
-        epm = [(estimatePrice(tmpθ0, tmpθ1, x[i]) - y[i]) * x[i] for i in range(len(x))]
+        epm = [(estimatePrice(
+            tmpθ0, tmpθ1, x[i]) - y[i]) * x[i] for i in range(len(x))]
         tmpθ0 -= 0.1 * sum(ep) / len(x)
         tmpθ1 -= 0.1 * sum(epm) / len(x)
 
@@ -33,7 +34,7 @@ def main():
     plt.scatter(km, y)
     plt.show()
     pred = [(y[i] - estimatePrice(θ0, θ1, km[i])) ** 2
-        for i in range(len(km))]
+            for i in range(len(km))]
     pred = sum(pred)
     actual = [(i - sum(y) / len(y)) ** 2 for i in y]
     actual = sum(actual)
