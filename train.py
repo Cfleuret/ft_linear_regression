@@ -29,7 +29,6 @@ def main():
         θ1 = tmpθ1 / km_range
         θ0 = tmpθ0 - θ1 * km_min
         predict(θ0, θ1)
-
         line = [estimatePrice(θ0, θ1, i) for i in km]
         plt.plot(km, line)
         plt.scatter(km, y)
