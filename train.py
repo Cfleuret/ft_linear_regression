@@ -8,7 +8,7 @@ def estimatePrice(θ0, θ1, mileage):
 
 
 def main():
-    try :
+    try:
         tmpθ0 = 0
         tmpθ1 = 0
         df = pd.read_csv('data.csv')
@@ -20,7 +20,8 @@ def main():
         x = [(k - km_min) / km_range for k in km]
 
         for j in range(1000):
-            ep = [estimatePrice(tmpθ0, tmpθ1, x[i]) - y[i] for i in range(len(x))]
+            ep = [estimatePrice(tmpθ0, tmpθ1,
+                                x[i]) - y[i] for i in range(len(x))]
             epm = [(estimatePrice(
                 tmpθ0, tmpθ1, x[i]) - y[i]) * x[i] for i in range(len(x))]
             tmpθ0 -= 0.1 * sum(ep) / len(x)
