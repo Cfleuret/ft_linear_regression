@@ -42,6 +42,8 @@ def main():
         actual = [(i - sum(y) / len(y)) ** 2 for i in y]
         actual = sum(actual)
         print("R squared value :", 1 - pred/actual)
+    except KeyboardInterrupt as e:
+        print(e)
     except ArithmeticError as e:
         print(e)
     except FloatingPointError as e:

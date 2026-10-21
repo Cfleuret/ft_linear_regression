@@ -7,6 +7,8 @@ def main(θ0: int, θ1: int):
         print(e)
     except NameError as e:
         print(e)
+    except KeyboardInterrupt as e:
+        print(e)
 
 
 if __name__ == '__main__':
